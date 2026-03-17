@@ -1,0 +1,507 @@
+/* ══════════════════════════════════════════════
+   TOTP Authenticator v2 — Stylesheet
+   Dark theme with modern, clean design
+   ══════════════════════════════════════════════ */
+
+/* ─── CSS Variables (Theme Colors) ─── */
+:root {
+    --bg-primary:    #0f0f1a;
+    --bg-secondary:  #1a1a2e;
+    --bg-card:       #222240;
+    --bg-input:      #2a2a4a;
+    --border:        #333366;
+    --text-primary:  #e2e8f0;
+    --text-secondary:#94a3b8;
+    --text-muted:    #64748b;
+    --accent:        #6366f1;     /* Indigo */
+    --accent-hover:  #4f46e5;
+    --success:       #22c55e;
+    --danger:        #ef4444;
+    --danger-hover:  #dc2626;
+    --warning:       #f59e0b;
+    --otp-green:     #4ade80;
+    --radius:        8px;
+    --shadow:        0 4px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* ─── Reset & Base ─── */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+                 'Helvetica Neue', Arial, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* ─── Utility Classes ─── */
+.hidden {
+    display: none !important;
+}
+
+/* ══════════════════════════════════════════════
+   Notification Banner
+   ══════════════════════════════════════════════ */
+
+.notification {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 12px 20px;
+    text-align: center;
+    font-weight: 500;
+    z-index: 1000;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    transform: translateY(-100%);
+    opacity: 0;
+}
+
+.notification.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.notification.success {
+    background-color: var(--success);
+    color: #000;
+}
+
+.notification.error {
+    background-color: var(--danger);
+    color: #fff;
+}
+
+/* ══════════════════════════════════════════════
+   AUTH VIEW
+   ══════════════════════════════════════════════ */
+
+#auth-view {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.auth-container {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 40px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: var(--shadow);
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.auth-icon {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+.auth-header h1 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.subtitle {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+/* ─── Auth Tabs ─── */
+.auth-tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 24px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border);
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.tab-btn.active {
+    background: var(--accent);
+    color: #fff;
+}
+
+.tab-btn:hover:not(.active) {
+    background: var(--bg-input);
+    color: var(--text-primary);
+}
+
+/* ─── Forms ─── */
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px 14px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text-primary);
+    font-size: 15px;
+    transition: border-color 0.2s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.form-group input::placeholder {
+    color: var(--text-muted);
+}
+
+.form-group small {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* ─── Buttons ─── */
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: var(--radius);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 12px;
+    background: var(--accent);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: var(--accent-hover);
+}
+
+.btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+}
+
+.btn-outline:hover {
+    background: var(--bg-input);
+    color: var(--text-primary);
+}
+
+.btn-danger {
+    background: transparent;
+    border: 1px solid var(--danger);
+    color: var(--danger);
+    font-size: 12px;
+    padding: 6px 12px;
+}
+
+.btn-danger:hover {
+    background: var(--danger);
+    color: #fff;
+}
+
+.btn-loading {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* ══════════════════════════════════════════════
+   DASHBOARD VIEW
+   ══════════════════════════════════════════════ */
+
+/* ─── Header ─── */
+.dashboard-header {
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.dashboard-header h1 {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.username-display {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.user-icon {
+    font-size: 18px;
+}
+
+/* ─── Main Content ─── */
+.dashboard-main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+
+/* ─── Add Account Section ─── */
+.add-account-section {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.add-account-section h2 {
+    font-size: 16px;
+    margin-bottom: 16px;
+    color: var(--text-secondary);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.add-account-form .btn-primary {
+    width: auto;
+    margin-top: 4px;
+}
+
+/* ─── Timer Section ─── */
+.timer-section {
+    margin-bottom: 24px;
+}
+
+.timer-bar-container {
+    height: 6px;
+    background: var(--bg-card);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.timer-bar {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 3px;
+    transition: width 1s linear, background-color 0.5s ease;
+    width: 100%;
+}
+
+.timer-bar.warning {
+    background: var(--warning);
+}
+
+.timer-bar.danger {
+    background: var(--danger);
+}
+
+.timer-text {
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+/* ─── Accounts Grid ─── */
+.accounts-section h2 {
+    font-size: 16px;
+    margin-bottom: 16px;
+    color: var(--text-secondary);
+}
+
+.accounts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+}
+
+/* ─── Account Card ─── */
+.account-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.account-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+}
+
+.account-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+}
+
+.account-name {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.account-issuer {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+.otp-display {
+    font-size: 32px;
+    font-weight: 700;
+    font-family: 'Courier New', Courier, monospace;
+    color: var(--otp-green);
+    letter-spacing: 4px;
+    margin: 8px 0 12px;
+    cursor: pointer;
+    transition: color 0.3s;
+    user-select: all;
+}
+
+.otp-display:hover {
+    color: #86efac;
+}
+
+.otp-display.expiring {
+    color: var(--danger);
+    animation: pulse 0.5s ease-in-out infinite alternate;
+}
+
+.otp-display.error {
+    color: var(--danger);
+    font-size: 14px;
+    letter-spacing: 0;
+}
+
+.account-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.copy-hint {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+/* ─── No Accounts Message ─── */
+.no-accounts {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-muted);
+}
+
+.no-accounts p {
+    font-size: 16px;
+}
+
+/* ─── Animations ─── */
+@keyframes pulse {
+    from { opacity: 1; }
+    to   { opacity: 0.5; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.account-card {
+    animation: fadeIn 0.3s ease;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 600px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-header {
+        padding: 12px 16px;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 16px;
+    }
+
+    .dashboard-main {
+        padding: 20px 12px;
+    }
+
+    .auth-container {
+        padding: 24px;
+    }
+
+    .accounts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .otp-display {
+        font-size: 26px;
+    }
+}

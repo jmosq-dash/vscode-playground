@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOTP Authenticator</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- Notification Banner (success/error)     -->
+    <!-- ═══════════════════════════════════════ -->
+    <div id="notification" class="notification hidden"></div>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- AUTH VIEW (Login / Register)            -->
+    <!-- ═══════════════════════════════════════ -->
+    <div id="auth-view" class="view">
+        <div class="auth-container">
+            <div class="auth-header">
+                <div class="auth-icon">&#128274;</div>
+                <h1>TOTP Authenticator</h1>
+                <p class="subtitle">Secure one-time passcode manager</p>
+            </div>
+
+            <!-- Tab buttons to switch between Login and Register -->
+            <div class="auth-tabs">
+                <button class="tab-btn active" id="login-tab" onclick="showLoginForm()">Sign In</button>
+                <button class="tab-btn" id="register-tab" onclick="showRegisterForm()">Register</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="login-form" class="auth-form" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="login-username">Username</label>
+                    <input type="text" id="login-username" placeholder="Enter your username"
+                           autocomplete="username" required minlength="3" maxlength="50">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" placeholder="Enter your password"
+                           autocomplete="current-password" required>
+                </div>
+                <button type="submit" class="btn btn-primary" id="login-btn">
+                    <span class="btn-text">Sign In</span>
+                    <span class="btn-loading hidden">Authenticating...</span>
+                </button>
+            </form>
+
+            <!-- Register Form -->
+            <form id="register-form" class="auth-form hidden" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label for="register-username">Username</label>
+                    <input type="text" id="register-username" placeholder="Choose a username"
+                           autocomplete="username" required minlength="3" maxlength="50"
+                           pattern="[a-zA-Z0-9_]+">
+                    <small>Letters, numbers, and underscores only</small>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Password</label>
+                    <input type="password" id="register-password" placeholder="Create a password"
+                           autocomplete="new-password" required minlength="8">
+                    <small>At least 8 characters</small>
+                </div>
+                <div class="form-group">
+                    <label for="register-confirm">Confirm Password</label>
+                    <input type="password" id="register-confirm" placeholder="Confirm your password"
+                           autocomplete="new-password" required>
+                </div>
+                <button type="submit" class="btn btn-primary" id="register-btn">
+                    <span class="btn-text">Create Account</span>
+                    <span class="btn-loading hidden">Creating account...</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- DASHBOARD VIEW (logged in)              -->
+    <!-- ═══════════════════════════════════════ -->
+    <div id="dashboard-view" class="view hidden">
+
+        <!-- Top navigation bar -->
+        <header class="dashboard-header">
+            <h1>&#128274; TOTP Authenticator</h1>
+            <div class="header-right">
+                <span class="username-display">
+                    <span class="user-icon">&#128100;</span>
+                    <span id="display-username"></span>
+                </span>
+                <button class="btn btn-outline" onclick="handleLogout()">Logout</button>
+            </div>
+        </header>
+
+        <main class="dashboard-main">
+
+            <!-- Add Account Section -->
+            <section class="add-account-section">
+                <h2>Add New Account</h2>
+                <form id="add-account-form" class="add-account-form" onsubmit="handleAddAccount(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="account-name">Account Name *</label>
+                            <input type="text" id="account-name"
+                                   placeholder="e.g., GitHub, Google, AWS"
+                                   required maxlength="100">
+                        </div>
+                        <div class="form-group">
+                            <label for="account-issuer">Issuer</label>
+                            <input type="text" id="account-issuer"
+                                   placeholder="e.g., github.com (optional)"
+                                   maxlength="100">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="account-secret">Secret Key (Base32) *</label>
+                        <input type="text" id="account-secret"
+                               placeholder="e.g., JBSWY3DPEHPK3PXP"
+                               required>
+                        <small>The Base32 secret from your service's 2FA setup page</small>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Account</button>
+                </form>
+            </section>
+
+            <!-- Countdown Timer -->
+            <section class="timer-section">
+                <div class="timer-bar-container">
+                    <div class="timer-bar" id="timer-bar"></div>
+                </div>
+                <div class="timer-text">
+                    Codes refresh in <strong id="timer-seconds">30</strong>s
+                </div>
+            </section>
+
+            <!-- Accounts Grid -->
+            <section class="accounts-section">
+                <h2>Your Accounts</h2>
+                <div id="accounts-grid" class="accounts-grid">
+                    <!-- Account cards will be inserted here by JavaScript -->
+                </div>
+                <div id="no-accounts" class="no-accounts hidden">
+                    <p>No accounts yet. Add your first TOTP account above!</p>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
